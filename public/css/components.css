@@ -1,0 +1,451 @@
+/* ==========================================================================
+   Interactive Components — Mobile Menu, Accordion, Form, Sticky CTA, Motion
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Mobile Menu Drawer
+   -------------------------------------------------------------------------- */
+body.menu-open {
+  overflow: hidden;
+}
+
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--s-4) var(--gut) var(--s-6);
+}
+
+.mobile-menu[hidden] {
+  display: none;
+}
+
+.mobile-menu__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  padding-bottom: var(--s-4);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.mobile-menu__nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  margin-block: var(--s-5);
+}
+
+.mobile-menu__link {
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  color: var(--color-ink);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.mobile-menu__foot {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.mobile-menu__foot .btn {
+  width: 100%;
+}
+
+.mobile-menu__place {
+  font-size: var(--text-small);
+  color: var(--color-ink-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Mobile Sticky Bottom Reservation Bar (< 768px)
+   -------------------------------------------------------------------------- */
+.mobile-cta {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 45;
+  background-color: var(--color-bg);
+  border-top: 1px solid var(--color-border);
+  padding: var(--s-3) var(--gut) calc(var(--s-3) + env(safe-area-inset-bottom));
+  transition: transform 240ms var(--m-ease), opacity 240ms var(--m-ease);
+}
+
+.mobile-cta__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+}
+
+.mobile-cta__price {
+  display: flex;
+  flex-direction: column;
+  font-size: var(--text-small);
+  color: var(--color-ink-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.mobile-cta__price strong {
+  font-family: var(--font-serif);
+  font-size: 1.1875rem;
+  font-weight: 400;
+  color: var(--color-ink);
+}
+
+.mobile-cta__btn {
+  flex: 1 1 auto;
+  max-width: 220px;
+}
+
+@media (max-width: 359px) {
+  .mobile-cta__price {
+    display: none;
+  }
+
+  .mobile-cta__btn {
+    max-width: none;
+    width: 100%;
+  }
+}
+
+.mobile-cta.is-hidden {
+  transform: translateY(105%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .mobile-cta {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Reservation Form
+   -------------------------------------------------------------------------- */
+.booking-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--s-4);
+}
+
+@media (min-width: 600px) {
+  .form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+@media (min-width: 600px) {
+  .form-field--full {
+    grid-column: 1 / -1;
+  }
+}
+
+.form-label {
+  font-size: var(--text-small);
+  font-weight: 500;
+  color: var(--color-ink);
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 var(--s-3);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--r-input);
+  font-size: var(--text-body);
+  color: var(--color-ink);
+  transition: border-color 140ms var(--m-ease), background-color 140ms var(--m-ease);
+}
+
+.form-textarea {
+  min-height: 76px;
+  padding: var(--s-3);
+  resize: vertical;
+}
+
+.form-input:focus-visible,
+.form-select:focus-visible,
+.form-textarea:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-color: var(--color-accent);
+  background-color: var(--color-surface);
+}
+
+.form-input.is-invalid,
+.form-select.is-invalid,
+.form-textarea.is-invalid {
+  border-color: var(--color-error);
+}
+
+.form-select.is-highlighted {
+  border-color: var(--color-accent);
+  background-color: var(--color-bg-alt);
+}
+
+.field-error {
+  min-height: 1.25rem;
+  font-size: var(--text-small);
+  color: var(--color-error);
+}
+
+.field-error:empty {
+  display: none;
+}
+
+.form-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.form-actions .btn {
+  width: 100%;
+}
+
+@media (min-width: 600px) {
+  .form-actions {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .form-actions .btn {
+    width: auto;
+  }
+}
+
+.form-demo-caption {
+  font-size: var(--text-small);
+  color: var(--color-ink-muted);
+}
+
+.form-feedback {
+  padding: var(--s-4);
+  background-color: var(--color-bg-alt);
+  border-left: 3px solid var(--color-accent);
+  font-size: var(--text-body);
+  color: var(--color-ink);
+}
+
+.form-feedback--error {
+  border-left-color: var(--color-error);
+}
+
+.form-feedback[hidden] {
+  display: none;
+}
+
+.form-feedback__title {
+  font-family: var(--font-serif);
+  font-size: 1.375rem;
+  margin-bottom: var(--s-2);
+}
+
+.form-feedback__actions {
+  margin-top: var(--s-3);
+}
+
+.form-feedback__meta {
+  font-size: var(--text-small);
+  color: var(--color-ink-muted);
+  margin-top: var(--s-2);
+}
+
+/* --------------------------------------------------------------------------
+   SSS Accordion
+   -------------------------------------------------------------------------- */
+.accordion__item {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.accordion__trigger {
+  width: 100%;
+  min-height: 60px;
+  padding-block: var(--s-4);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  text-align: left;
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 1.7vw, 1.5rem);
+  line-height: 1.3;
+  color: var(--color-ink);
+  transition: color var(--m-out) var(--m-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .accordion__trigger:hover {
+    color: var(--color-accent);
+  }
+}
+
+.accordion__icon {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.accordion__icon::before,
+.accordion__icon::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 1.25px;
+  background-color: currentColor;
+  transition: transform 200ms var(--m-ease);
+}
+
+.accordion__icon::after {
+  transform: rotate(90deg);
+}
+
+.accordion__trigger[aria-expanded="true"] .accordion__icon::after {
+  transform: rotate(0deg);
+}
+
+.accordion__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 240ms var(--m-ease);
+}
+
+.accordion__panel[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.accordion__panel-inner {
+  overflow: hidden;
+}
+
+.accordion__answer {
+  padding-bottom: var(--s-5);
+  font-size: var(--text-body);
+  color: var(--color-ink-muted);
+  max-width: 60ch;
+}
+
+/* --------------------------------------------------------------------------
+   Motion: Hero Entrance, Subtle Scroll Reveal & Picture-Develops Moment
+   -------------------------------------------------------------------------- */
+@keyframes heroImageSettle {
+  from {
+    transform: scale(1.045);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes heroTextRise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero__img {
+  animation: heroImageSettle 1.1s var(--m-ease-enter) both;
+}
+
+.hero__text > * {
+  animation: heroTextRise 0.7s var(--m-ease-enter) both;
+}
+
+.hero__text > *:nth-child(2) {
+  animation-delay: 80ms;
+}
+
+.hero__text > *:nth-child(3) {
+  animation-delay: 160ms;
+}
+
+.hero__text > *:nth-child(4) {
+  animation-delay: 240ms;
+}
+
+/* IntersectionObserver restrained reveal (progressive enhancement only) */
+html.js-ready .reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 0.65s var(--m-ease-enter),
+    transform 0.65s var(--m-ease-enter);
+}
+
+html.js-ready .reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Dealt place moment: picture-develops (film look) */
+html.js-ready .photo-develop img {
+  filter: saturate(0.12) contrast(0.94) brightness(1.04);
+  transition: filter var(--m-develop) var(--m-ease-enter);
+}
+
+html.js-ready .photo-develop.is-developed img {
+  filter: saturate(1) contrast(1) brightness(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__img,
+  .hero__text > * {
+    animation: none;
+  }
+
+  html.js-ready .reveal,
+  html.js-ready .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  html.js-ready .photo-develop img,
+  html.js-ready .photo-develop.is-developed img {
+    filter: none;
+    transition: none;
+  }
+
+  .mobile-cta,
+  .accordion__panel,
+  .accordion__icon::after {
+    transition: none;
+  }
+}

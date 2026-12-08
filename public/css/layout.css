@@ -1,0 +1,854 @@
+/* ==========================================================================
+   Page Layout — Header, Hero, 6 Editorial Sections & Footer
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Fixed Opaque Header
+   -------------------------------------------------------------------------- */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  height: var(--nav-h);
+  background-color: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.site-header__inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: 44px;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  color: var(--color-ink);
+  white-space: nowrap;
+}
+
+.brand__mark {
+  width: 20px;
+  height: 20px;
+  color: var(--color-accent);
+  flex-shrink: 0;
+}
+
+.site-nav {
+  display: none;
+}
+
+.site-header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+.site-header__cta {
+  display: none;
+}
+
+.menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--r-btn);
+  color: var(--color-ink);
+  transition: border-color var(--m-out) var(--m-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .menu-toggle:hover {
+    border-color: var(--color-ink);
+  }
+}
+
+.menu-toggle svg {
+  width: 20px;
+  height: 20px;
+}
+
+@media (min-width: 640px) {
+  .site-header__cta {
+    display: inline-flex;
+    min-height: 40px;
+    padding-inline: var(--s-4);
+    font-size: 0.9375rem;
+  }
+}
+
+@media (min-width: 960px) {
+  .site-nav {
+    display: flex;
+    align-items: center;
+    gap: var(--s-5);
+  }
+
+  .site-nav__link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--color-ink-muted);
+    white-space: nowrap;
+    transition: color var(--m-out) var(--m-ease);
+  }
+
+  .site-nav__link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 8px;
+    height: 1px;
+    background-color: var(--color-ink);
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform var(--m-out) var(--m-ease);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .site-nav__link:hover {
+      color: var(--color-ink);
+      transition-duration: var(--m-in);
+    }
+
+    .site-nav__link:hover::after {
+      transform: scaleX(1);
+      transform-origin: left center;
+      transition-duration: var(--m-in);
+    }
+  }
+
+  .site-header__cta {
+    min-height: 44px;
+    padding-inline: var(--s-5);
+    font-size: var(--text-body);
+  }
+
+  .menu-toggle {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. Hero — First Screen Alone
+   -------------------------------------------------------------------------- */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  padding-top: var(--nav-h);
+  display: flex;
+  align-items: flex-end;
+  background-color: var(--color-dark);
+  color: var(--color-on-dark);
+  overflow: hidden;
+}
+
+.hero__media {
+  position: absolute;
+  inset: var(--nav-h) 0 0 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.hero__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+}
+
+.hero__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    to top,
+    rgba(29, 27, 25, 0.78) 0%,
+    rgba(29, 27, 25, 0.34) 50%,
+    rgba(29, 27, 25, 0.16) 100%
+  );
+  pointer-events: none;
+}
+
+.hero__content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding-block: var(--s-7) clamp(2.5rem, 6vh, 4.5rem);
+}
+
+.hero__text {
+  max-width: 40rem;
+}
+
+.hero__fact {
+  font-size: var(--text-small);
+  font-weight: 500;
+  color: var(--color-on-dark-muted);
+  margin-bottom: var(--s-3);
+}
+
+.hero__title {
+  font-size: var(--text-hero);
+  color: var(--color-on-dark);
+  margin-bottom: var(--s-4);
+}
+
+.hero__slogan {
+  font-size: var(--text-lead);
+  line-height: 1.5;
+  color: var(--color-on-dark);
+  max-width: 36ch;
+  margin-bottom: var(--s-5);
+}
+
+/* --------------------------------------------------------------------------
+   3. Hikâyemiz — Editorial Asymmetric Split + Picture Develops Moment
+   -------------------------------------------------------------------------- */
+.story__copy {
+  grid-column: 1 / -1;
+}
+
+.story__title {
+  margin-bottom: var(--s-5);
+}
+
+.story__paragraphs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  color: var(--color-ink-muted);
+  max-width: 52ch;
+}
+
+.story__facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-4);
+  margin-top: var(--s-6);
+  padding-top: var(--s-5);
+  border-top: 1px solid var(--color-border);
+}
+
+.story__fact-val {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: clamp(1.375rem, 2vw, 1.75rem);
+  line-height: 1.15;
+  color: var(--color-ink);
+  margin-bottom: var(--s-1);
+}
+
+.story__fact-key {
+  font-size: var(--text-small);
+  color: var(--color-ink-muted);
+}
+
+.story__media {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--grid-gap);
+  margin-top: var(--s-5);
+}
+
+.story__photo-wide {
+  aspect-ratio: 4 / 3;
+}
+
+.story__photo-tall {
+  aspect-ratio: 4 / 5;
+}
+
+@media (min-width: 640px) {
+  .story__media {
+    grid-template-columns: 7fr 5fr;
+    align-items: start;
+  }
+}
+
+@media (min-width: 960px) {
+  .story__copy {
+    grid-column: 1 / span 5;
+  }
+
+  .story__media {
+    grid-column: 6 / span 7;
+    margin-top: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. Odalarımız — Alternating Editorial Room Rows (No Boxed Cards)
+   -------------------------------------------------------------------------- */
+.rooms-list {
+  border-top: 1px solid var(--color-border);
+}
+
+.room-row {
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.room-row__media {
+  grid-column: 1 / -1;
+  aspect-ratio: 4 / 3;
+}
+
+.room-row__body {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--s-5);
+  padding-top: var(--s-4);
+}
+
+.room-row__index {
+  display: block;
+  font-size: var(--text-label);
+  font-weight: 500;
+  color: var(--color-ink-muted);
+  margin-bottom: var(--s-2);
+}
+
+.room-row__title {
+  margin-bottom: var(--s-3);
+}
+
+.room-row__specs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-4);
+  font-size: var(--text-body);
+  color: var(--color-ink-muted);
+  margin-bottom: var(--s-4);
+}
+
+.room-row__spec {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.room-row__spec svg {
+  width: 18px;
+  height: 18px;
+  color: var(--color-accent);
+  flex-shrink: 0;
+}
+
+.room-row__features {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  padding-block: var(--s-4);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.room-row__feature {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  font-size: var(--text-body);
+  color: var(--color-ink);
+}
+
+.room-row__feature::before {
+  content: "";
+  width: 6px;
+  height: 1px;
+  background-color: var(--color-accent);
+  flex-shrink: 0;
+}
+
+.room-row__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+}
+
+.room-row__price {
+  font-family: var(--font-serif);
+  font-size: clamp(1.375rem, 2vw, 1.75rem);
+  color: var(--color-ink);
+}
+
+@media (max-width: 639px) {
+  .room-row__foot .btn {
+    width: 100%;
+  }
+}
+
+@media (min-width: 960px) {
+  .room-row__media {
+    grid-column: 1 / span 7;
+  }
+
+  .room-row__body {
+    grid-column: 8 / span 5;
+    padding-top: 0;
+    padding-left: var(--s-4);
+  }
+
+  .room-row--reverse .room-row__media {
+    grid-column: 6 / span 7;
+    order: 2;
+  }
+
+  .room-row--reverse .room-row__body {
+    grid-column: 1 / span 5;
+    order: 1;
+    padding-left: 0;
+    padding-right: var(--s-4);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   5. Konaklama Deneyimi — Asymmetric Editorial Spread
+   -------------------------------------------------------------------------- */
+.experience-grid {
+  row-gap: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.exp-item {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+
+.exp-item__media--wide {
+  aspect-ratio: 4 / 3;
+}
+
+.exp-item__media--tall {
+  aspect-ratio: 4 / 5;
+}
+
+.exp-item__title {
+  margin-bottom: var(--s-2);
+}
+
+.exp-item__text {
+  color: var(--color-ink-muted);
+  max-width: 44ch;
+}
+
+@media (min-width: 640px) and (max-width: 959px) {
+  .exp-item {
+    grid-column: span 6;
+  }
+
+  .exp-item__media--wide,
+  .exp-item__media--tall {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media (min-width: 960px) {
+  .exp-item--a {
+    grid-column: 1 / span 7;
+  }
+
+  .exp-item--b {
+    grid-column: 8 / span 5;
+  }
+
+  .exp-item--c {
+    grid-column: 1 / span 5;
+  }
+
+  .exp-item--d {
+    grid-column: 6 / span 7;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   6. Alaçatı'yı Keşfedin — 3-Column Editorial Gallery
+   -------------------------------------------------------------------------- */
+.discover-grid {
+  row-gap: var(--s-7);
+}
+
+.discover-item {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+
+.discover-item__media {
+  aspect-ratio: 4 / 3;
+}
+
+.discover-item__title {
+  margin-bottom: var(--s-2);
+}
+
+.discover-item__text {
+  color: var(--color-ink-muted);
+}
+
+@media (min-width: 640px) and (max-width: 959px) {
+  .discover-item {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    align-items: center;
+    gap: var(--s-5);
+  }
+}
+
+@media (min-width: 960px) {
+  .discover-item {
+    grid-column: span 4;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   7. Rezervasyon (#rezervasyon)
+   -------------------------------------------------------------------------- */
+.reservation__intro {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+
+.reservation__note {
+  color: var(--color-ink-muted);
+  max-width: 46ch;
+}
+
+.rate-summary {
+  margin-top: var(--s-3);
+  border-top: 1px solid var(--color-border);
+}
+
+.rate-summary__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-4);
+  padding-block: var(--s-3);
+  border-bottom: 1px solid var(--color-border);
+  font-size: var(--text-body);
+}
+
+.rate-summary__name {
+  font-weight: 500;
+}
+
+.rate-summary__price {
+  color: var(--color-ink-muted);
+}
+
+.reservation__panel {
+  grid-column: 1 / -1;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  padding: clamp(1.5rem, 4vw, 3rem);
+}
+
+@media (min-width: 960px) {
+  .reservation__intro {
+    grid-column: 1 / span 5;
+  }
+
+  .reservation__panel {
+    grid-column: 6 / span 7;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   8. Sıkça Sorulan Sorular (SSS)
+   -------------------------------------------------------------------------- */
+.faq__intro {
+  grid-column: 1 / -1;
+}
+
+.faq__lead {
+  margin-top: var(--s-4);
+  color: var(--color-ink-muted);
+  max-width: 38ch;
+}
+
+.faq__list {
+  grid-column: 1 / -1;
+  border-top: 1px solid var(--color-border);
+}
+
+@media (min-width: 960px) {
+  .faq__intro {
+    grid-column: 1 / span 4;
+  }
+
+  .faq__list {
+    grid-column: 6 / span 7;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   9. İletişim — Display-Type Place Moment + Sample Contact Details
+   -------------------------------------------------------------------------- */
+.contact__left {
+  grid-column: 1 / -1;
+}
+
+.contact__place-moment {
+  font-family: var(--font-serif);
+  font-size: var(--text-display-place);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  color: var(--color-ink);
+  margin-bottom: var(--s-6);
+}
+
+.contact__details {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--s-5);
+  padding-top: var(--s-5);
+  border-top: 1px solid var(--color-border);
+}
+
+@media (min-width: 640px) {
+  .contact__details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.contact__group-title {
+  font-size: var(--text-label);
+  font-weight: 500;
+  color: var(--color-ink-muted);
+  margin-bottom: var(--s-2);
+}
+
+.contact__value {
+  font-size: var(--text-body);
+  color: var(--color-ink);
+}
+
+.contact__editable {
+  display: inline-block;
+  padding: 2px 4px;
+  border-bottom: 1px dashed var(--color-border);
+  min-width: 12ch;
+}
+
+.contact__editable:focus-visible {
+  background-color: var(--color-surface);
+  border-bottom-color: var(--color-accent);
+}
+
+.contact__hint {
+  margin-top: var(--s-1);
+  font-size: var(--text-small);
+  color: var(--color-ink-muted);
+}
+
+.contact__map-box {
+  grid-column: 1 / -1;
+  background-color: var(--color-bg-alt);
+  border: 1px solid var(--color-border);
+  padding: clamp(1.5rem, 3.5vw, 2.5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--s-5);
+}
+
+.contact__compass {
+  width: 100%;
+  max-width: 240px;
+  height: auto;
+  color: var(--color-ink);
+}
+
+.contact__map-title {
+  margin-bottom: var(--s-2);
+}
+
+.contact__map-text {
+  color: var(--color-ink-muted);
+  margin-bottom: var(--s-4);
+}
+
+@media (min-width: 960px) {
+  .contact__left {
+    grid-column: 1 / span 7;
+  }
+
+  .contact__map-box {
+    grid-column: 8 / span 5;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   10. Footer
+   -------------------------------------------------------------------------- */
+.site-footer {
+  background-color: var(--color-dark);
+  color: var(--color-on-dark);
+  padding-block: clamp(3.5rem, 6vw, 5.5rem) var(--s-7);
+}
+
+@media (max-width: 767px) {
+  .site-footer {
+    padding-bottom: calc(var(--mobile-bar-h) + var(--s-8));
+  }
+}
+
+.footer-top {
+  padding-bottom: var(--s-7);
+  border-bottom: 1px solid rgba(245, 241, 234, 0.16);
+}
+
+.footer-brand {
+  grid-column: 1 / -1;
+}
+
+.footer-brand__name {
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  color: var(--color-on-dark);
+  margin-bottom: var(--s-3);
+}
+
+.footer-brand__text {
+  color: var(--color-on-dark-muted);
+  max-width: 34ch;
+}
+
+.footer-col {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 640px) {
+  .footer-col {
+    grid-column: span 6;
+  }
+}
+
+.footer-col__title {
+  font-family: var(--font-sans);
+  font-size: var(--text-label);
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--color-on-dark-muted);
+  margin-bottom: var(--s-4);
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.footer-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: var(--text-body);
+  color: var(--color-on-dark);
+  transition: color var(--m-out) var(--m-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .footer-link:hover {
+    color: var(--color-on-dark-muted);
+  }
+}
+
+.footer-contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  color: var(--color-on-dark);
+  overflow-wrap: anywhere;
+}
+
+.footer-socials {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  margin-top: var(--s-4);
+}
+
+.footer-social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(245, 241, 234, 0.25);
+  border-radius: var(--r-btn);
+  color: var(--color-on-dark);
+  transition: border-color var(--m-out) var(--m-ease), color var(--m-out) var(--m-ease);
+}
+
+.footer-social-link svg {
+  width: 18px;
+  height: 18px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .footer-social-link:hover {
+    border-color: var(--color-on-dark);
+    color: var(--color-surface);
+  }
+}
+
+@media (min-width: 960px) {
+  .footer-brand {
+    grid-column: 1 / span 5;
+  }
+
+  .footer-col--nav {
+    grid-column: 6 / span 3;
+  }
+
+  .footer-col--contact {
+    grid-column: 9 / span 4;
+  }
+}
+
+.footer-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  padding-top: var(--s-5);
+  font-size: var(--text-small);
+  color: var(--color-on-dark-muted);
+}
+
+@media (min-width: 768px) {
+  .footer-bottom {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}

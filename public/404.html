@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="tr" data-type="place">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Sayfa Bulunamadı (404) — Defne Taş Konak</title>
+  <meta name="description" content="Aradığınız sayfa Defne Taş Konak üzerinde bulunamadı.">
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#F5F1EA">
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..500;1,400&family=Jost:wght@400;500&display=swap">
+
+  <link rel="stylesheet" href="/css/reset.css">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <style>
+    .error-page {
+      display: flex;
+      flex-direction: column;
+      min-height: 100svh;
+    }
+
+    .error-main {
+      flex: 1 0 auto;
+      display: flex;
+      align-items: center;
+      padding-top: calc(var(--nav-h) + var(--s-8));
+      padding-bottom: var(--s-9);
+    }
+
+    .error-card {
+      max-width: 38rem;
+      padding: var(--s-7) var(--s-6);
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+    }
+
+    .error-code {
+      font-family: var(--font-serif);
+      font-size: clamp(3rem, 7vw, 4.75rem);
+      line-height: 1;
+      color: var(--color-accent);
+      margin-bottom: var(--s-3);
+    }
+
+    .error-title {
+      font-size: var(--text-h2);
+      margin-bottom: var(--s-4);
+    }
+
+    .error-desc {
+      color: var(--color-ink-muted);
+      margin-bottom: var(--s-6);
+      max-width: 48ch;
+    }
+
+    .error-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--s-3);
+    }
+
+    .error-footer {
+      background-color: var(--color-dark);
+      color: var(--color-on-dark-muted);
+      padding-block: var(--s-5);
+      font-size: var(--text-small);
+    }
+
+    .error-footer__inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--s-2);
+    }
+  </style>
+</head>
+<body class="error-page">
+  <a class="skip-link" href="#hata-icerik">İçeriğe geç</a>
+
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a href="/" class="brand" aria-label="Defne Taş Konak ana sayfa">
+        <svg class="brand__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+          <path d="M5 20V11a7 7 0 0 1 14 0v9" />
+          <path d="M3 20h18" />
+          <path d="M12 8v6" />
+        </svg>
+        <span>Defne Taş Konak</span>
+      </a>
+
+      <a href="/" class="btn btn--outline">Ana Sayfa</a>
+    </div>
+  </header>
+
+  <main id="hata-icerik" class="error-main">
+    <div class="wrap">
+      <section class="error-card" aria-labelledby="error-heading">
+        <span class="label">Alaçatı, İzmir · Defne Taş Konak</span>
+        <p class="error-code tabular" aria-hidden="true">404</p>
+        <h1 id="error-heading" class="error-title">Aradığınız sayfa bulunamadı</h1>
+        <p class="error-desc">
+          Bağlantı güncellenmiş, taşınmış veya hatalı yazılmış olabilir. Ana sayfaya dönerek odalarımızı inceleyebilir ya da doğrudan rezervasyon talebi oluşturabilirsiniz.
+        </p>
+        <div class="error-actions">
+          <a href="/" class="btn btn--primary">Ana Sayfaya Dön</a>
+          <a href="/#rezervasyon" class="btn btn--outline">Rezervasyon Talebi</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="error-footer">
+    <div class="wrap error-footer__inner">
+      <p>Defne Taş Konak · Alaçatı, İzmir</p>
+      <p>150 yıllık taş konak, 12 oda</p>
+    </div>
+  </footer>
+</body>
+</html>

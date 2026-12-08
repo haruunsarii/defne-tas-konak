@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="tr" data-type="place">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Defne Taş Konak — Alaçatı 12 Odalı Butik Taş Otel</title>
+  <meta name="description" content="Alaçatı'da 150 yıllık tarihi bir taş konaktan dönüştürülmüş 12 odalı butik otel Defne Taş Konak için tasarım ve rezervasyon talebi demosu.">
+  <meta name="page-type" content="place">
+  <meta name="site-kind" content="other">
+  <meta name="page-kind" content="place">
+  <meta name="theme-color" content="#F5F1EA">
+
+  <!-- Open Graph & Twitter Card -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:site_name" content="Defne Taş Konak">
+  <meta property="og:title" content="Defne Taş Konak — Alaçatı 12 Odalı Butik Taş Otel">
+  <meta property="og:description" content="Alaçatı'da 150 yıllık tarihi bir taş konaktan dönüştürülmüş 12 odalı butik otel. Odalarımızı inceleyin ve rezervasyon talebi oluşturun.">
+  <meta property="og:image" content="https://defne-tas-konak-db001.web.app/assets/images/hero-konak.jpg">
+  <meta property="og:image:alt" content="Defne Taş Konak tarihi kesme taş kemerli avlu girişi">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Defne Taş Konak — Alaçatı 12 Odalı Butik Taş Otel">
+  <meta name="twitter:description" content="Alaçatı'da 150 yıllık tarihi bir taş konaktan dönüştürülmüş 12 odalı butik otel.">
+  <meta name="twitter:image" content="https://defne-tas-konak-db001.web.app/assets/images/hero-konak.jpg">
+
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="manifest" href="./site.webmanifest">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..500;1,400&family=Jost:wght@400;500&display=swap">
+
+  <link rel="stylesheet" href="./css/reset.css">
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/layout.css">
+  <link rel="stylesheet" href="./css/components.css">
+
+  <script>document.documentElement.classList.add('js-ready');</script>
+  <script type="module" src="./js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#ana-icerik">Ana içeriğe geç</a>
+
+  <!-- Sabit Üst Navigasyon -->
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a href="#top" class="brand" aria-label="Defne Taş Konak ana sayfa">
+        <svg class="brand__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+          <path d="M5 20V11a7 7 0 0 1 14 0v9" />
+          <path d="M3 20h18" />
+          <path d="M12 8v6" />
+        </svg>
+        <span>Defne Taş Konak</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Ana menü">
+        <a href="#hikayemiz" class="site-nav__link">Hikâyemiz</a>
+        <a href="#odalarimiz" class="site-nav__link">Odalarımız</a>
+        <a href="#deneyim" class="site-nav__link">Deneyim</a>
+        <a href="#alacati" class="site-nav__link">Alaçatı</a>
+        <a href="#sss" class="site-nav__link">SSS</a>
+        <a href="#iletisim" class="site-nav__link">İletişim</a>
+      </nav>
+
+      <div class="site-header__actions">
+        <a href="#rezervasyon" class="btn btn--primary site-header__cta">Rezervasyon Talebi</a>
+        <button
+          type="button"
+          class="menu-toggle"
+          data-menu-toggle
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Navigasyon menüsünü aç">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Erişilebilir Mobil Menü -->
+  <div id="mobile-menu" class="mobile-menu" role="dialog" aria-modal="true" aria-label="Mobil navigasyon" hidden>
+    <div class="mobile-menu__head">
+      <span class="brand">Defne Taş Konak</span>
+      <button
+        type="button"
+        class="menu-toggle"
+        data-menu-close
+        aria-label="Menüyü kapat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <line x1="5" y1="5" x2="19" y2="19" />
+          <line x1="19" y1="5" x2="5" y2="19" />
+        </svg>
+      </button>
+    </div>
+
+    <nav class="mobile-menu__nav" aria-label="Mobil sayfa bağlantıları">
+      <a href="#hikayemiz" class="mobile-menu__link">Hikâyemiz</a>
+      <a href="#odalarimiz" class="mobile-menu__link">Odalarımız</a>
+      <a href="#deneyim" class="mobile-menu__link">Konaklama Deneyimi</a>
+      <a href="#alacati" class="mobile-menu__link">Alaçatı'yı Keşfedin</a>
+      <a href="#sss" class="mobile-menu__link">Sıkça Sorulan Sorular</a>
+      <a href="#iletisim" class="mobile-menu__link">İletişim</a>
+    </nav>
+
+    <div class="mobile-menu__foot">
+      <a href="#rezervasyon" class="btn btn--primary" data-mobile-menu-cta>Rezervasyon Talebi</a>
+      <p class="mobile-menu__place">Alaçatı, İzmir · 150 yıllık taş konak, 12 oda</p>
+    </div>
+  </div>
+
+  <main id="ana-icerik">
+    <!-- 1. Hero — İlk Karşılama -->
+    <section id="top" class="hero" aria-labelledby="hero-title">
+      <div class="hero__media">
+        <img
+          src="./assets/images/hero-konak.jpg"
+          alt="Tarihi kesme taş kemerli avlu girişi, yeşillikler ve gün ışığı alan avlu zemini"
+          width="1600"
+          height="900"
+          fetchpriority="high"
+          decoding="async"
+          class="hero__img">
+        <div class="hero__scrim" aria-hidden="true"></div>
+      </div>
+
+      <div class="wrap hero__content">
+        <div class="hero__text">
+          <p class="hero__fact">Alaçatı, İzmir · 150 yıllık taş konak, 12 oda</p>
+          <h1 id="hero-title" class="hero__title">Defne Taş Konak</h1>
+          <p class="hero__slogan">Alaçatı'nın taş duvarları arasında zamansız bir konaklama.</p>
+          <a href="#rezervasyon" id="hero-cta" class="btn btn--light">Rezervasyon Talebi</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Hikâyemiz -->
+    <section id="hikayemiz" class="section" aria-labelledby="hikayemiz-baslik">
+      <div class="wrap grid">
+        <div class="story__copy reveal">
+          <span class="label">Hikâyemiz</span>
+          <h2 id="hikayemiz-baslik" class="story__title">150 yıllık taş duvarların içinde sakin bir sığınak</h2>
+          <div class="story__paragraphs">
+            <p>
+              Defne Taş Konak, Alaçatı'nın geleneksel Ege mimarisini taşıyan 150 yıllık tarihi bir taş yapının özenli restorasyonuyla hayat buldu. Yapının özgün kesme taş duvarları, yüksek tavan oranları ve ahşap kepenkleri olduğu gibi korunarak yalnızca 12 odalı bir konaklama mekânına dönüştürüldü.
+            </p>
+            <p>
+              Avludan içeri adım attığınızda sokağın hareketi yerini serin taş zeminlere, gün ışığını yumuşatan kemerlere ve doğal dokulara bırakır. Tarihi dokuyu gölgelemeyen modern konfor detayları, her mevsim huzurlu bir konaklama ritmi sunar.
+            </p>
+          </div>
+
+          <dl class="story__facts">
+            <div>
+              <dt class="story__fact-val tabular">150 yıl</dt>
+              <dd class="story__fact-key">Tarihi taş yapı</dd>
+            </div>
+            <div>
+              <dt class="story__fact-val tabular">12 oda</dt>
+              <dd class="story__fact-key">Butik konaklama</dd>
+            </div>
+            <div>
+              <dt class="story__fact-val">Taş avlu</dt>
+              <dd class="story__fact-key">Alaçatı, İzmir</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="story__media reveal">
+          <div class="media-frame story__photo-wide">
+            <img
+              src="./assets/images/hikaye-avlu.jpg"
+              alt="Alaçatı'nın güneş ışığı alan kesme taş cepheli tarihi evleri ve cumbalı pencereleri"
+              width="1200"
+              height="900"
+              loading="lazy"
+              decoding="async">
+          </div>
+          <div class="media-frame story__photo-tall photo-develop">
+            <img
+              src="./assets/images/hikaye-mimari.jpg"
+              alt="Güneş ışığı ve gölge düşen kireç sıvalı duvar ile geleneksel ahşap kepenk detayı"
+              width="960"
+              height="1200"
+              loading="lazy"
+              decoding="async">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Odalarımız -->
+    <section id="odalarimiz" class="section section--alt" aria-labelledby="odalar-baslik">
+      <div class="wrap">
+        <div class="section-head section-head--split reveal">
+          <div>
+            <span class="label">Konaklama Seçenekleri</span>
+            <h2 id="odalar-baslik">Odalarımız</h2>
+          </div>
+          <p class="section-head__lead">
+            Her biri konağın özgün taş oranlarına göre şekillenmiş üç oda kategorisi, sade malzemeler ve doğal ışıkla düzenlendi.
+          </p>
+        </div>
+
+        <div class="rooms-list">
+          <!-- Oda 1: Taş Odalar -->
+          <article class="room-row grid reveal" aria-labelledby="oda-tas-baslik">
+            <div class="media-frame m-zoom room-row__media">
+              <img
+                src="./assets/images/oda-tas.jpg"
+                alt="Doğal keten nevresimli king-size yatak, ahşap başlık ve sıcak gün ışığı alan Taş Oda"
+                width="1200"
+                height="900"
+                loading="lazy"
+                decoding="async">
+            </div>
+            <div class="room-row__body">
+              <div>
+                <span class="room-row__index tabular">01 / 03</span>
+                <h3 id="oda-tas-baslik" class="room-row__title">Taş Odalar</h3>
+                <div class="room-row__specs tabular">
+                  <span class="room-row__spec">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                      <rect x="4" y="4" width="16" height="16" />
+                      <path d="M9 4v16" />
+                    </svg>
+                    24 m²
+                  </span>
+                  <span class="room-row__spec">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                      <circle cx="12" cy="8" r="3.5" />
+                      <path d="M5 20a7 7 0 0 1 14 0" />
+                    </svg>
+                    2 kişi
+                  </span>
+                </div>
+                <ul class="room-row__features">
+                  <li class="room-row__feature">Geleneksel taş mimari</li>
+                  <li class="room-row__feature">King-size yatak</li>
+                  <li class="room-row__feature">Özel banyo</li>
+                </ul>
+              </div>
+              <div class="room-row__foot">
+                <p class="room-row__price tabular">7.500 TL / gece</p>
+                <button type="button" class="btn btn--outline" data-select-room="tas-oda">Bu Odayı Seç</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Oda 2: Bahçe Odası -->
+          <article class="room-row room-row--reverse grid reveal" aria-labelledby="oda-bahce-baslik">
+            <div class="media-frame m-zoom room-row__media">
+              <img
+                src="./assets/images/oda-bahce.jpg"
+                alt="Açık pencereden yeşilliklere bakan aydınlık Bahçe Odası ve doğal keten yatak"
+                width="1200"
+                height="900"
+                loading="lazy"
+                decoding="async">
+            </div>
+            <div class="room-row__body">
+              <div>
+                <span class="room-row__index tabular">02 / 03</span>
+                <h3 id="oda-bahce-baslik" class="room-row__title">Bahçe Odası</h3>
+                <div class="room-row__specs tabular">
+                  <span class="room-row__spec">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                      <rect x="4" y="4" width="16" height="16" />
+                      <path d="M9 4v16" />
+                    </svg>
+                    32 m²
+                  </span>
+                  <span class="room-row__spec">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                      <circle cx="12" cy="8" r="3.5" />
+                      <path d="M5 20a7 7 0 0 1 14 0" />
+                    </svg>
+                    3 kişi
+                  </span>
+                </div>
+                <ul class="room-row__features">
+                  <li class="room-row__feature">Bahçeye açılan özel alan</li>
+                  <li class="room-row__feature">Geniş yatak</li>
+                  <li class="room-row__feature">Oturma köşesi</li>
+                </ul>
+              </div>
+              <div class="room-row__foot">
+                <p class="room-row__price tabular">9.500 TL / gece</p>
+                <button type="button" class="btn btn--outline" data-select-room="bahce-odasi">Bu Odayı Seç</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Oda 3: Konak Süiti -->
+          <article class="room-row grid reveal" aria-labelledby="oda-suit-baslik">
+            <div class="media-frame m-zoom room-row__media">
+              <img
+                src="./assets/images/oda-suit.jpg"
+                alt="Yüksek tavanlı, kemerli geçişlere ve doğal taş zemine sahip geniş Konak Süiti"
+                width="1200"
+                height="900"
+                loading="lazy"
+                decoding="async">
+            </div>
+            <div class="room-row__body">
+              <div>
+                <span class="room-row__index tabular">03 / 03</span>
+                <h3 id="oda-suit-baslik" class="room-row__title">Konak Süiti</h3>
+                <div class="room-row__specs tabular">
+                  <span class="room-row__spec">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                      <rect x="4" y="4" width="16" height="16" />
+                      <path d="M9 4v16" />
+                    </svg>
+                    45 m²
+                  </span>
+                  <span class="room-row__spec">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                      <circle cx="12" cy="8" r="3.5" />
+                      <path d="M5 20a7 7 0 0 1 14 0" />
+                    </svg>
+                    4 kişi
+                  </span>
+                </div>
+                <ul class="room-row__features">
+                  <li class="room-row__feature">Geniş yaşam alanı</li>
+                  <li class="room-row__feature">Özel oturma bölümü</li>
+                  <li class="room-row__feature">Tarihi mimari detaylar</li>
+                </ul>
+              </div>
+              <div class="room-row__foot">
+                <p class="room-row__price tabular">14.000 TL / gece</p>
+                <button type="button" class="btn btn--outline" data-select-room="konak-suiti">Bu Odayı Seç</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Konaklama Deneyimi -->
+    <section id="deneyim" class="section" aria-labelledby="deneyim-baslik">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="label">Atmosfer ve Ritim</span>
+          <h2 id="deneyim-baslik">Konaklama Deneyimi</h2>
+          <p class="section-head__lead">
+            Defne Taş Konak'ta gün, taşın serinliği ve avluya süzülen Ege ışığı eşliğinde kendi hızında akar.
+          </p>
+        </div>
+
+        <div class="grid experience-grid">
+          <article class="exp-item exp-item--a reveal">
+            <div class="media-frame exp-item__media--wide">
+              <img
+                src="./assets/images/deneyim-avlu-sabah.jpg"
+                alt="Sabah ışığında ahşap teras masası üzerinde taze kahve fincanı"
+                width="1200"
+                height="900"
+                loading="lazy"
+                decoding="async">
+            </div>
+            <div>
+              <h3 class="exp-item__title">Taş Avluda Sabah</h3>
+              <p class="exp-item__text">
+                Güne sakin bir Alaçatı sabahıyla başlayın. Günün ilk saatlerinde taş avlunun serin gölgesinde kahvenizi yudumlayın.
+              </p>
+            </div>
+          </article>
+
+          <article class="exp-item exp-item--b reveal">
+            <div class="media-frame exp-item__media--tall">
+              <img
+                src="./assets/images/deneyim-kahvalti.jpg"
+                alt="Aydınlık pencere kenarında doğal mantar altlık üzerinde taze meyveli kâse ve cam sürahi"
+                width="960"
+                height="1200"
+                loading="lazy"
+                decoding="async">
+            </div>
+            <div>
+              <h3 class="exp-item__title">Bahçede Kahvaltı</h3>
+              <p class="exp-item__text">
+                Doğal dokular arasında huzurlu bir kahvaltı deneyimi yaşayın. Taze mevsim tatları sabah ışığında açık havada sunulur.
+              </p>
+            </div>
+          </article>
+
+          <article class="exp-item exp-item--c reveal">
+            <div class="media-frame exp-item__media--tall">
+              <img
+                src="./assets/images/deneyim-mimari.jpg"
+                alt="Akşam ışığında aydınlanan Alaçatı kesme taş duvarları, ahşap kepenkler ve taş döşeli sokak"
+                width="960"
+                height="1200"
+                loading="lazy"
+                decoding="async">
+            </div>
+            <div>
+              <h3 class="exp-item__title">Tarihi Mimari</h3>
+              <p class="exp-item__text">
+                150 yıllık konağın özgün taş dokusu ve geleneksel mimari detayları yapının her bölümünde varlığını korur.
+              </p>
+            </div>
+          </article>
+
+          <article class="exp-item exp-item--d reveal">
+            <div class="media-frame exp-item__media--wide">
+              <img
+                src="./assets/images/deneyim-mola.jpg"
+                alt="Doğal ahşap kitaplıklar, sıcak masa aydınlatması ve dinlenmeye ayrılmış sakin okuma salonu"
+                width="1200"
+                height="900"
+                loading="lazy"
+                decoding="async">
+            </div>
+            <div>
+              <h3 class="exp-item__title">Sakin Bir Mola</h3>
+              <p class="exp-item__text">
+                Şehrin hareketinden uzak, dinlenmeye ayrılmış zaman için tasarlanan ortak alanlar ve sessiz köşeler gün boyu açıktır.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Alaçatı'yı Keşfedin -->
+    <section id="alacati" class="section section--alt" aria-labelledby="alacati-baslik">
+      <div class="wrap">
+        <div class="section-head section-head--split reveal">
+          <div>
+            <span class="label">Çevre ve Atmosfer</span>
+            <h2 id="alacati-baslik">Alaçatı'yı Keşfedin</h2>
+          </div>
+          <p class="section-head__lead">
+            Konağın bulunduğu Alaçatı dokusu; taş sokakları, yerel çarşı kültürü ve Ege kıyılarıyla günün farklı saatlerine eşlik eder.
+          </p>
+        </div>
+
+        <div class="grid discover-grid">
+          <article class="discover-item reveal">
+            <div class="media-frame m-zoom discover-item__media">
+              <img
+                src="./assets/images/kesfet-sokaklar.jpg"
+                alt="Begonvillerle süslü Alaçatı taş evleri ve Arnavut kaldırımlı dar sokak"
+                width="1200"
+                height="900"
+                loading="lazy"
+                decoding="async">
+            </div>
+            <div>
+              <h3 class="discover-item__title">Alaçatı'nın Tarihi Sokakları</h3>
+              <p class="discover-item__text">
+                Taş evler, duvarlardan sarkan begonviller ve gölgeli dar sokaklar bölgenin mimari belleğini bugüne taşır.
+              </p>
+            </div>
+          </article>
+
+          <article class="discover-item reveal">
+            <div class="media-frame m-zoom discover-item__media">
+              <img
+                src="./assets/images/kesfet-carsi.jpg"
+                alt="Taş duvarlar ve asmalar altında yerel dükkânlarıyla Alaçatı çarşı sokağı"
+                width="1200"
+                height="900"
+                loading="lazy"
+                decoding="async">
+            </div>
+            <div>
+              <h3 class="discover-item__title">Alaçatı Çarşısı</h3>
+              <p class="discover-item__text">
+                Yerel zanaat atölyeleri, küçük dükkânlar ve akşam saatlerinde canlanan sokak dokusuyla bölgenin kendine özgü atmosferi hissedilir.
+              </p>
+            </div>
+          </article>
+
+          <article class="discover-item reveal">
+            <div class="media-frame m-zoom discover-item__media">
+              <img
+                src="./assets/images/kesfet-kiyi.jpg"
+                alt="Zakkum çiçekleri, hasır şemsiyeler ve berrak Ege deniziyle sakin kıyı görünümü"
+                width="1200"
+                height="900"
+                loading="lazy"
+                decoding="async">
+            </div>
+            <div>
+              <h3 class="discover-item__title">Ege'nin Kıyıları</h3>
+              <p class="discover-item__text">
+                Alaçatı ve çevresindeki kıyılar, berrak suları ve rüzgârla serinleyen sahil şeridiyle gün boyu deniz deneyimi sunar.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6a. Rezervasyon -->
+    <section id="rezervasyon" class="section" aria-labelledby="rezervasyon-baslik">
+      <div class="wrap grid">
+        <div class="reservation__intro reveal">
+          <span class="label">Konaklama Talebi</span>
+          <h2 id="rezervasyon-baslik">Rezervasyon</h2>
+          <p class="reservation__note">
+            Adınızı, iletişim bilgilerinizi, tarih aralığını ve oda kategorisini girerek rezervasyon talebi oluşturabilirsiniz. Gönderilen talepler Firebase Cloud Firestore veritabanına kaydedilir ve <a href="./admin.html" class="link">Yönetim Paneli</a> üzerinden listelenir; ödeme işlemi yapılmaz.
+          </p>
+
+          <ul class="rate-summary" aria-label="Gecelik oda fiyatları özeti">
+            <li class="rate-summary__row">
+              <span class="rate-summary__name">Taş Odalar (2 kişi)</span>
+              <span class="rate-summary__price tabular">7.500 TL / gece</span>
+            </li>
+            <li class="rate-summary__row">
+              <span class="rate-summary__name">Bahçe Odası (3 kişi)</span>
+              <span class="rate-summary__price tabular">9.500 TL / gece</span>
+            </li>
+            <li class="rate-summary__row">
+              <span class="rate-summary__name">Konak Süiti (4 kişi)</span>
+              <span class="rate-summary__price tabular">14.000 TL / gece</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="reservation__panel reveal">
+          <form id="reservation-form" class="booking-form" novalidate>
+            <div class="form-grid">
+              <div class="form-field form-field--full">
+                <label for="guest-name" class="form-label">Ad Soyad</label>
+                <input
+                  id="guest-name"
+                  name="fullName"
+                  type="text"
+                  autocomplete="name"
+                  maxlength="100"
+                  class="form-input"
+                  aria-describedby="guest-name-error"
+                  required>
+                <p id="guest-name-error" class="field-error" aria-live="polite"></p>
+              </div>
+
+              <div class="form-field">
+                <label for="guest-phone" class="form-label">Telefon</label>
+                <input
+                  id="guest-phone"
+                  name="phone"
+                  type="tel"
+                  autocomplete="tel"
+                  maxlength="30"
+                  class="form-input"
+                  aria-describedby="guest-phone-error"
+                  required>
+                <p id="guest-phone-error" class="field-error" aria-live="polite"></p>
+              </div>
+
+              <div class="form-field">
+                <label for="guest-email" class="form-label">E-posta</label>
+                <input
+                  id="guest-email"
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  maxlength="120"
+                  class="form-input"
+                  aria-describedby="guest-email-error"
+                  required>
+                <p id="guest-email-error" class="field-error" aria-live="polite"></p>
+              </div>
+
+              <div class="form-field">
+                <label for="checkin" class="form-label">Giriş tarihi</label>
+                <input
+                  id="checkin"
+                  name="checkin"
+                  type="date"
+                  class="form-input"
+                  aria-describedby="checkin-error"
+                  required>
+                <p id="checkin-error" class="field-error" aria-live="polite"></p>
+              </div>
+
+              <div class="form-field">
+                <label for="checkout" class="form-label">Çıkış tarihi</label>
+                <input
+                  id="checkout"
+                  name="checkout"
+                  type="date"
+                  class="form-input"
+                  aria-describedby="checkout-error"
+                  required>
+                <p id="checkout-error" class="field-error" aria-live="polite"></p>
+              </div>
+
+              <div class="form-field">
+                <label for="guests" class="form-label">Kişi sayısı</label>
+                <select
+                  id="guests"
+                  name="guests"
+                  class="form-select"
+                  aria-describedby="guests-error"
+                  required>
+                  <option value="">Seçiniz</option>
+                  <option value="1">1 kişi</option>
+                  <option value="2">2 kişi</option>
+                  <option value="3">3 kişi</option>
+                  <option value="4">4 kişi</option>
+                </select>
+                <p id="guests-error" class="field-error" aria-live="polite"></p>
+              </div>
+
+              <div class="form-field">
+                <label for="room-type" class="form-label">Oda tercihi</label>
+                <select
+                  id="room-type"
+                  name="roomType"
+                  class="form-select"
+                  aria-describedby="room-error"
+                  required>
+                  <option value="">Oda seçiniz</option>
+                  <option value="tas-oda">Taş Odalar (7.500 TL / gece · maks. 2 kişi)</option>
+                  <option value="bahce-odasi">Bahçe Odası (9.500 TL / gece · maks. 3 kişi)</option>
+                  <option value="konak-suiti">Konak Süiti (14.000 TL / gece · maks. 4 kişi)</option>
+                </select>
+                <p id="room-error" class="field-error" aria-live="polite"></p>
+              </div>
+
+              <div class="form-field form-field--full">
+                <label for="guest-note" class="form-label">Not (isteğe bağlı)</label>
+                <textarea
+                  id="guest-note"
+                  name="note"
+                  rows="2"
+                  maxlength="400"
+                  class="form-textarea"
+                  aria-describedby="guest-note-error"></textarea>
+                <p id="guest-note-error" class="field-error" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn--primary">Rezervasyon Talebi Oluştur</button>
+              <p class="form-demo-caption">Kayıt Firestore'a gönderilir · Ödeme alınmaz</p>
+            </div>
+
+            <div id="reservation-feedback" class="form-feedback" role="status" aria-live="polite" hidden></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6b. Sıkça Sorulan Sorular (SSS) -->
+    <section id="sss" class="section section--alt" aria-labelledby="sss-baslik">
+      <div class="wrap grid">
+        <div class="faq__intro reveal">
+          <span class="label">Merak Edilenler</span>
+          <h2 id="sss-baslik">Sıkça Sorulan Sorular</h2>
+          <p class="faq__lead">
+            Konaklama düzeni, oda sayısı ve talep süreci hakkında temel bilgiler aşağıda yer alır.
+          </p>
+        </div>
+
+        <div class="faq__list reveal">
+          <div class="accordion__item">
+            <h3>
+              <button
+                type="button"
+                class="accordion__trigger"
+                aria-expanded="false"
+                aria-controls="faq-panel-1"
+                id="faq-trigger-1">
+                <span>Check-in ve check-out saatleri nedir?</span>
+                <span class="accordion__icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div id="faq-panel-1" class="accordion__panel" role="region" aria-labelledby="faq-trigger-1" data-open="false">
+              <div class="accordion__panel-inner">
+                <p class="accordion__answer">
+                  Giriş ve çıkış saatleri konaklama dönemine ve oda hazırlığına bağlı olarak değişebilir. Net saat bilgisi rezervasyon talebinizin değerlendirilmesi sırasında paylaşılır.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion__item">
+            <h3>
+              <button
+                type="button"
+                class="accordion__trigger"
+                aria-expanded="false"
+                aria-controls="faq-panel-2"
+                id="faq-trigger-2">
+                <span>Otelde kaç oda bulunuyor?</span>
+                <span class="accordion__icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div id="faq-panel-2" class="accordion__panel" role="region" aria-labelledby="faq-trigger-2" data-open="false">
+              <div class="accordion__panel-inner">
+                <p class="accordion__answer">
+                  Defne Taş Konak, Taş Odalar, Bahçe Odası ve Konak Süiti kategorilerinde toplam 12 odalı bir butik taş oteldir.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion__item">
+            <h3>
+              <button
+                type="button"
+                class="accordion__trigger"
+                aria-expanded="false"
+                aria-controls="faq-panel-3"
+                id="faq-trigger-3">
+                <span>Oda fiyatlarına neler dahil?</span>
+                <span class="accordion__icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div id="faq-panel-3" class="accordion__panel" role="region" aria-labelledby="faq-trigger-3" data-open="false">
+              <div class="accordion__panel-inner">
+                <p class="accordion__answer">
+                  Listelenen gecelik ücretler oda konaklaması için örnek tarife bilgisidir. Kahvaltı ve dönemsel hizmet kapsamı rezervasyon talebi yanıtlanırken netleştirilir.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion__item">
+            <h3>
+              <button
+                type="button"
+                class="accordion__trigger"
+                aria-expanded="false"
+                aria-controls="faq-panel-4"
+                id="faq-trigger-4">
+                <span>Rezervasyon nasıl yapılır?</span>
+                <span class="accordion__icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div id="faq-panel-4" class="accordion__panel" role="region" aria-labelledby="faq-trigger-4" data-open="false">
+              <div class="accordion__panel-inner">
+                <p class="accordion__answer">
+                  Sayfadaki rezervasyon formundan tarih aralığını, kişi sayısını ve oda kategorisini seçerek talep önizlemesi oluşturabilirsiniz. Bu site eğitim amaçlı bir demo olduğundan gerçek kayıt alınmamaktadır.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion__item">
+            <h3>
+              <button
+                type="button"
+                class="accordion__trigger"
+                aria-expanded="false"
+                aria-controls="faq-panel-5"
+                id="faq-trigger-5">
+                <span>Alaçatı merkezine nasıl ulaşılır?</span>
+                <span class="accordion__icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div id="faq-panel-5" class="accordion__panel" role="region" aria-labelledby="faq-trigger-5" data-open="false">
+              <div class="accordion__panel-inner">
+                <p class="accordion__answer">
+                  Konak, Alaçatı, İzmir bölgesinde yer alır. Yerleşim bölgesi içindeki konumu iletişim bölümünde yer alan bölge harita bağlantısı üzerinden inceleyebilirsiniz.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6c. İletişim -->
+    <section id="iletisim" class="section" aria-labelledby="iletisim-baslik">
+      <div class="wrap grid">
+        <div class="contact__left reveal">
+          <span class="label">Konum ve İletişim</span>
+          <h2 id="iletisim-baslik" class="sr-only">İletişim</h2>
+          <p class="contact__place-moment">Alaçatı, İzmir</p>
+
+          <div class="contact__details">
+            <div>
+              <p class="contact__group-title">Konak</p>
+              <p class="contact__value">Defne Taş Konak</p>
+              <p class="contact__hint">Alaçatı, Çeşme, İzmir</p>
+            </div>
+
+            <div>
+              <p class="contact__group-title">Telefon (düzenlenebilir örnek alan)</p>
+              <p class="contact__value">
+                <span class="contact__editable" contenteditable="true" role="textbox" aria-label="Düzenlenebilir örnek telefon numarası">+90 (000) 000 00 00</span>
+              </p>
+              <p class="contact__hint">Tıklayarak demo metni düzenleyebilirsiniz.</p>
+            </div>
+
+            <div>
+              <p class="contact__group-title">E-posta (düzenlenebilir örnek alan)</p>
+              <p class="contact__value">
+                <span class="contact__editable" contenteditable="true" role="textbox" aria-label="Düzenlenebilir örnek e-posta adresi">iletisim@defnetaskonak.example</span>
+              </p>
+              <p class="contact__hint">Gerçek işletme adresi değildir; demo amaçlıdır.</p>
+            </div>
+          </div>
+        </div>
+
+        <aside class="contact__map-box reveal" aria-label="Konum bağlantısı">
+          <svg class="contact__compass" viewBox="0 0 240 120" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+            <rect x="1" y="1" width="238" height="118" stroke="#D6CDBE" />
+            <line x1="0" y1="60" x2="240" y2="60" stroke="#D6CDBE" />
+            <line x1="120" y1="0" x2="120" y2="120" stroke="#D6CDBE" />
+            <circle cx="120" cy="60" r="26" stroke="#22201E" />
+            <circle cx="120" cy="60" r="5" fill="#A65236" stroke="none" />
+            <path d="M120 26v10M120 84v10M86 60h10M144 60h10" stroke="#22201E" />
+          </svg>
+
+          <div>
+            <h3 class="contact__map-title">Alaçatı Bölgesi</h3>
+            <p class="contact__map-text">
+              Kesin sokak numarası içermeyen genel bölge görünümünü açık harita üzerinde inceleyebilirsiniz.
+            </p>
+            <a
+              href="https://www.openstreetmap.org/search?query=Ala%C3%A7at%C4%B1%2C+%C4%B0zmir"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="link">
+              <span>Alaçatı bölgesini haritada gör</span>
+              <svg class="link__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m13 6 6 6-6 6" />
+              </svg>
+            </a>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="grid footer-top">
+        <div class="footer-brand">
+          <p class="footer-brand__name">Defne Taş Konak</p>
+          <p class="footer-brand__text">
+            Alaçatı'nın 150 yıllık taş duvarları arasında 12 odalı zamansız bir konaklama tasarımı.
+          </p>
+        </div>
+
+        <nav class="footer-col footer-col--nav" aria-label="Alt menü">
+          <h3 class="footer-col__title">Keşfet</h3>
+          <ul class="footer-links">
+            <li><a href="#hikayemiz" class="footer-link">Hikâyemiz</a></li>
+            <li><a href="#odalarimiz" class="footer-link">Odalarımız</a></li>
+            <li><a href="#deneyim" class="footer-link">Konaklama Deneyimi</a></li>
+            <li><a href="#alacati" class="footer-link">Alaçatı'yı Keşfedin</a></li>
+            <li><a href="#rezervasyon" class="footer-link">Rezervasyon</a></li>
+            <li><a href="#sss" class="footer-link">SSS</a></li>
+            <li><a href="./admin.html" class="footer-link">Yönetim Paneli</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer-col footer-col--contact">
+          <h3 class="footer-col__title">İletişim</h3>
+          <ul class="footer-contact-list">
+            <li>Alaçatı, İzmir</li>
+            <li>+90 (000) 000 00 00</li>
+            <li>iletisim@defnetaskonak.example</li>
+          </ul>
+
+          <div class="footer-socials" aria-label="Sosyal medya bağlantıları">
+            <a
+              href="https://www.instagram.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="footer-social-link"
+              aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="4" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none" />
+              </svg>
+            </a>
+            <a
+              href="https://www.facebook.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="footer-social-link"
+              aria-label="Facebook">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="M15 3h-3a4 4 0 0 0-4 4v3H5v4h3v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h3V3Z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>Bu site eğitim demosudur, gerçek rezervasyon alınmaz.</p>
+        <p>Fotoğraflar: Wikimedia Commons ve Unsplash seçkisi.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobil Sabit Rezervasyon Çubuğu -->
+  <nav id="mobile-cta" class="mobile-cta" aria-label="Hızlı rezervasyon">
+    <div class="mobile-cta__inner">
+      <p class="mobile-cta__price">
+        <span>Gecelik</span>
+        <strong class="tabular">7.500 TL'den</strong>
+      </p>
+      <a href="#rezervasyon" class="btn btn--primary mobile-cta__btn">Rezervasyon Talebi</a>
+    </div>
+  </nav>
+</body>
+</html>

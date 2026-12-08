@@ -1,0 +1,18 @@
+{
+  "name": "Defne Taş Konak — Alaçatı Butik Taş Otel",
+  "short_name": "Defne Taş Konak",
+  "description": "Alaçatı'da 150 yıllık tarihi bir taş konaktan dönüştürülmüş 12 odalı butik otel.",
+  "lang": "tr",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F5F1EA",
+  "theme_color": "#F5F1EA",
+  "icons": [
+    {
+      "src": "/assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

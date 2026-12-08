@@ -1,0 +1,224 @@
+rules_version = '2';
+
+// =============================================================================
+// Defne Taş Konak — Production Cloud Firestore Security Rules
+// =============================================================================
+// Authorization Model:
+//   - Public Booking Form (`/reservations/{reservationId}` create):
+//     Unauthenticated guests may submit new reservation requests only when the
+//     payload strictly satisfies `isValidReservationCreate` (exact 13-field
+//     schema, initial status `'beklemede'`, `createdAt == request.time`, and
+//     bounded types/lengths/ranges). Consider enabling Firebase App Check
+//     (reCAPTCHA Enterprise) for additional automated-abuse protection.
+//   - Admin Panel (`/reservations/{reservationId}` read, update, delete):
+//     Strictly restricted to authorized administrators verified via Firebase
+//     Authentication (`request.auth != null`) AND either:
+//       1. Custom claim `admin: true` (`request.auth.token.admin == true`), OR
+//       2. An out-of-band admin marker document at `/admins/{request.auth.uid}`
+//          provisioned via Firebase Console or Firebase Admin SDK.
+//     Merely creating a Firebase Auth account does NOT grant admin access.
+//   - Admin Registry (`/admins/{uid}`):
+//     Signed-in users may only `get` their own marker document to verify admin
+//     status on the client. All client `list`, `create`, `update`, and `delete`
+//     operations are denied to prevent admin enumeration and self-promotion.
+// =============================================================================
+
+// =============================================================================
+// Assumed Data Model
+// =============================================================================
+//
+// Collection: reservations
+// Document ID: Auto-generated reservationId
+// Fields (13 required fields, no extraneous fields allowed):
+//   - fullName: string (required, trimmed length 2..100, immutable) - Guest full name
+//   - phone: string (required, trimmed length 7..30, immutable) - Guest phone number
+//   - email: string (required, length 5..120, valid email format, immutable) - Guest email
+//   - checkin: string (required, length 10, YYYY-MM-DD, immutable) - Check-in date
+//   - checkout: string (required, length 10, YYYY-MM-DD, > checkin, immutable) - Check-out date
+//   - guests: int (required, 1..4, immutable) - Number of guests
+//   - roomType: string (required, 'tas-oda' | 'bahce-odasi' | 'konak-suiti', immutable) - Room slug
+//   - roomName: string (required, trimmed length 2..40, immutable) - Display name of room
+//   - nights: int (required, 1..60, immutable) - Number of nights
+//   - estimatedTotal: int (required, > 0, immutable) - Estimated total price in TRY
+//   - note: string (required, length 0..400, immutable) - Optional guest note (empty string allowed)
+//   - status: string (required, 'beklemede' on create; 'beklemede' | 'onaylandi' | 'iptal' on update)
+//   - createdAt: timestamp (required, == request.time on create, immutable)
+//
+// Collection: admins
+// Document ID: {uid} (Firebase Authentication UID of an authorized hotel admin)
+// Provisioning: Server-side / Firebase Console only (all client writes denied)
+//
+// =============================================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // =========================================================================
+    // Helper Functions
+    // =========================================================================
+
+    // Check if the request is authenticated via Firebase Authentication
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Check if the authenticated user matches the specified UID
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Check if the authenticated user is an authorized hotel administrator
+    // via either an `admin: true` custom claim or a server-provisioned `/admins/{uid}` doc
+    function isAdmin() {
+      return isAuthenticated() &&
+        (('admin' in request.auth.token && request.auth.token.admin == true) ||
+         exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
+    }
+
+    // Validate that the document contains only the allowed fields
+    function hasOnlyAllowedFields(data, fields) {
+      return data.keys().hasOnly(fields);
+    }
+
+    // Validate that all required fields exist on the document
+    function hasRequiredFields(data, fields) {
+      return data.keys().hasAll(fields);
+    }
+
+    // Validate trimmed minimum length and raw maximum length for a string
+    function isValidTrimmedString(value, minLen, maxLen) {
+      return value is string &&
+        value.trim().size() >= minLen &&
+        value.size() <= maxLen;
+    }
+
+    // Validate basic email format and bounded length
+    function isValidEmail(email) {
+      return email is string &&
+        email.size() >= 5 &&
+        email.size() <= 120 &&
+        email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$');
+    }
+
+    // Validate YYYY-MM-DD date string format (exact length 10)
+    function isValidDateString(dateStr) {
+      return dateStr is string &&
+        dateStr.size() == 10 &&
+        dateStr.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$');
+    }
+
+    // Validate that specified immutable fields have not changed on update
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    // =========================================================================
+    // Domain Validators — Reservations
+    // =========================================================================
+
+    function reservationFields() {
+      return [
+        'fullName',
+        'phone',
+        'email',
+        'checkin',
+        'checkout',
+        'guests',
+        'roomType',
+        'roomName',
+        'nights',
+        'estimatedTotal',
+        'note',
+        'status',
+        'createdAt'
+      ];
+    }
+
+    // Core schema, type, range, and format validator (used on BOTH create and update)
+    function isValidReservation(data) {
+      return hasOnlyAllowedFields(data, reservationFields()) &&
+        hasRequiredFields(data, reservationFields()) &&
+        isValidTrimmedString(data.fullName, 2, 100) &&
+        isValidTrimmedString(data.phone, 7, 30) &&
+        isValidEmail(data.email) &&
+        isValidDateString(data.checkin) &&
+        isValidDateString(data.checkout) &&
+        data.checkout > data.checkin &&
+        data.guests is int &&
+        data.guests >= 1 &&
+        data.guests <= 4 &&
+        data.roomType is string &&
+        data.roomType in ['tas-oda', 'bahce-odasi', 'konak-suiti'] &&
+        isValidTrimmedString(data.roomName, 2, 40) &&
+        data.nights is int &&
+        data.nights >= 1 &&
+        data.nights <= 60 &&
+        data.estimatedTotal is int &&
+        data.estimatedTotal > 0 &&
+        data.note is string &&
+        data.note.size() <= 400 &&
+        data.status is string &&
+        data.status in ['beklemede', 'onaylandi', 'iptal'] &&
+        data.createdAt is timestamp;
+    }
+
+    // Create-specific business rules: initial status and server timestamp
+    function isValidReservationCreate(data) {
+      return isValidReservation(data) &&
+        data.status == 'beklemede' &&
+        data.createdAt == request.time;
+    }
+
+    // Update-specific business rules: only `status` may change; all other 12 fields are immutable
+    function isValidReservationUpdate() {
+      return isValidReservation(request.resource.data) &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']) &&
+        request.resource.data.status in ['beklemede', 'onaylandi', 'iptal'] &&
+        areImmutableFieldsUnchanged([
+          'fullName',
+          'phone',
+          'email',
+          'checkin',
+          'checkout',
+          'guests',
+          'roomType',
+          'roomName',
+          'nights',
+          'estimatedTotal',
+          'note',
+          'createdAt'
+        ]);
+    }
+
+    // =========================================================================
+    // Collection Rules
+    // =========================================================================
+
+    match /reservations/{reservationId} {
+      // Authorized hotel administrators only (documents contain guest PII)
+      allow read: if isAdmin();
+
+      // Public booking form submissions, strictly schema- and business-rule-validated
+      allow create: if isValidReservationCreate(request.resource.data);
+
+      // Authorized hotel administrators only; only `status` field is mutable
+      allow update: if isAdmin() && isValidReservationUpdate();
+
+      // Authorized hotel administrators only
+      allow delete: if isAdmin();
+    }
+
+    match /admins/{uid} {
+      // Signed-in users may only check their own admin marker document
+      allow get: if isOwner(uid);
+
+      // Prevent admin enumeration and client-side privilege escalation
+      allow list, create, update, delete: if false;
+    }
+
+    // Default deny catch-all for all other paths
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

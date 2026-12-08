@@ -1,0 +1,84 @@
+/* ==========================================================================
+   Design Tokens — Defne Taş Konak
+   Palette: Taş Kremi, Sıcak Kireç Taşı, Ham Keten, Antrasit, Pişmiş Toprak
+   Typography: EB Garamond (display 400) + Jost (body/UI 400–500)
+   ========================================================================== */
+
+:root {
+  /* Colours */
+  --color-bg: #F5F1EA;
+  --color-bg-alt: #EAE2D6;
+  --color-surface: #FAF8F4;
+  --color-ink: #22201E;
+  --color-ink-muted: #59534B;
+  --color-border: #D6CDBE;
+  --color-accent: #A65236;
+  --color-accent-hover: #8A4129;
+  --color-accent-active: #733520;
+  --color-dark: #1D1B19;
+  --color-on-dark: #F5F1EA;
+  --color-on-dark-muted: #C9C0B4;
+  --color-error: #8C2F23;
+
+  /* Typography */
+  --font-serif: "EB Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Fluid Type Scale */
+  --text-hero: clamp(2.5rem, 5.2vw, 4.5rem);
+  --text-h2: clamp(1.875rem, 3.1vw, 2.75rem);
+  --text-h3: clamp(1.375rem, 1.8vw, 1.75rem);
+  --text-lead: clamp(1.0625rem, 1.3vw, 1.25rem);
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-label: 0.8125rem;
+  --text-display-place: clamp(2.5rem, 6vw, 4.75rem);
+
+  /* Spacing Scale (4, 8, 12, 16, 24, 32, 48, 64, 96, 128) */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --s-9: 96px;
+  --s-10: 128px;
+
+  /* Layout & Grid */
+  --wrap-max: 1200px;
+  --gut: 24px;
+  --grid-gap: 12px;
+  --nav-h: 56px;
+  --mobile-bar-h: 72px;
+
+  /* Geometry — square photos & sharp editorial corners */
+  --r-photo: 0px;
+  --r-panel: 0px;
+  --r-btn: 2px;
+  --r-input: 2px;
+
+  /* Motion */
+  --m-in: 150ms;
+  --m-out: 120ms;
+  --m-press: 90ms;
+  --m-image: 600ms;
+  --m-image-out: 400ms;
+  --m-develop: 1600ms;
+  --m-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --m-ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (min-width: 640px) {
+  :root {
+    --gut: clamp(24px, 4vw, 48px);
+    --grid-gap: 24px;
+  }
+}
+
+@media (min-width: 960px) {
+  :root {
+    --nav-h: 72px;
+  }
+}
